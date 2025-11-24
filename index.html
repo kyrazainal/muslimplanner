@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>2026 Muslim Student Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Landing -->
+  <section id="step-landing" class="step active">
+    <div class="card center">
+      <h1>2026 Muslim Student Planner</h1>
+      <p>A gentle, faith-centered planner for Muslim students.</p>
+      <button id="startBtn">Get Started</button>
+    </div>
+  </section>
+
+  <!-- Step 1: Sign up / Login (email only) -->
+  <section id="step-account" class="step">
+    <div class="card">
+      <h2>Sign up or Log in</h2>
+      <form id="accountForm">
+        <label>
+          Email
+          <input type="email" id="authEmailInput" required />
+        </label>
+
+        <div class="auth-toggle">
+          <label>
+            <input type="radio" name="authMode" value="signup" checked />
+            I’m new here (Sign up)
+          </label>
+          <label>
+            <input type="radio" name="authMode" value="login" />
+            I already have an account (Log in)
+          </label>
+        </div>
+
+        <button type="submit">Continue</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Step 2: Profile (after sign up / first time login) -->
+  <section id="step-profile" class="step">
+    <div class="card">
+      <h2>Your Profile</h2>
+      <p class="hint" style="margin-bottom:10px;">
+        Fill in your details so this planner feels more personal to you ✨
+      </p>
+
+      <form id="profileForm">
+        <label>
+          Full Name
+          <input type="text" id="fullNameInput" required />
+        </label>
+
+        <label>
+          Preferred Name / Nickname
+          <input type="text" id="nicknameInput" placeholder="e.g. Ayra, Hanis, Afiq" />
+        </label>
+
+        <label>
+          IC Number
+          <input type="text" id="icInput" placeholder="e.g. 010203-10-1234" />
+        </label>
+
+        <label>
+          Phone Number
+          <input type="tel" id="phoneInput" placeholder="e.g. 01X-XXXXXXX" />
+        </label>
+
+        <label>
+          Birthday
+          <input type="date" id="birthdayInput" />
+        </label>
+
+        <label>
+          Home Address
+          <textarea id="addressInput" rows="2" placeholder="Your home address"></textarea>
+        </label>
+
+        <label>
+          School / University (optional)
+          <input type="text" id="schoolInput" />
+        </label>
+
+        <button type="submit">Save & Continue</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Step 3: Sections -->
+  <section id="step-sections" class="step">
+    <div class="card">
+      <h2>Customize Your Planner</h2>
+      <p id="plannerForIntro"></p>
+
+      <h3>Special Sections</h3>
+      <div class="checkbox-group">
+        <label><input type="checkbox" class="section-checkbox" value="zikr"> List of Zikr</label>
+        <label><input type="checkbox" class="section-checkbox" value="dua"> List of Dua'</label>
+        <label><input type="checkbox" class="section-checkbox" value="solat"> Solat Tutorial</label>
+        <label><input type="checkbox" class="section-checkbox" value="studyQuotes"> Study Quotes</label>
+        <label><input type="checkbox" class="section-checkbox" value="lifeQuotes"> Life Quotes</label>
+        <label><input type="checkbox" class="section-checkbox" value="encouragement"> Words of Encouragement</label>
+        <label><input type="checkbox" class="section-checkbox" value="islamicQuotes"> Islamic Quotes</label>
+      </div>
+
+      <div class="custom-section">
+        <label>
+          Add your own section
+          <input type="text" id="customSectionInput" placeholder="e.g. Ramadan Notes" />
+        </label>
+        <button id="addSectionBtn" type="button">Add</button>
+      </div>
+
+      <ul id="customSectionList"></ul>
+
+      <button id="toPlannerBtn">Go to Planner</button>
+    </div>
+  </section>
+
+  <!-- Step 4: Main Planner -->
+  <section id="step-planner" class="step hidden">
+    <div class="card planner-card">
+      <div class="doodle-star"></div>
+      <header class="planner-header">
+        <div>
+          <h2>Daily Planner</h2>
+          <p id="plannerForTextMain">
+            This planner is for: <span id="displayName">Student</span>
+          </p>
+        </div>
+        <div class="planner-date">
+          <input type="date" id="plannerDateInput" />
+        </div>
+
+      </header>
+
+      <div class="planner-doodle-bar">
+        <div class="doodle-chip chip-pink">✏️ Study mode</div>
+        <div class="doodle-chip chip-mint">🌙 Faith & focus</div>
+        <div class="doodle-chip chip-yellow">💧 Stay hydrated</div>
+        <div class="doodle-chip chip-blue">🧠 Focus time</div>
+      </div>
+
+
+      <!-- Birthday banner -->
+      <div id="birthdayBanner" class="birthday-banner"></div>
+
+      <!-- Tabs -->
+      <div class="planner-tabs">
+        <button class="tab-btn active" data-view="daily">Daily</button>
+        <button class="tab-btn" data-view="zikr">List of Zikr</button>
+        <button class="tab-btn" data-view="dua">List of Du’a</button>
+        <button class="tab-btn" data-view="studyQuotes">Study Quotes</button>
+        <button class="tab-btn" data-view="lifeQuotes">Life Quotes</button>
+        <button class="tab-btn" data-view="encouragement">Encouragement</button>
+        <button class="tab-btn" data-view="islamicQuotes">Islamic Quotes</button>
+        <button class="tab-btn" data-view="solat">Solat Tutorial</button>
+      </div>
+
+      <!-- DAILY VIEW -->
+      <div id="dailyView">
+        <div class="planner-grid">
+
+          <!-- Goals -->
+          <div class="planner-box">
+            <h3>Today’s Goals</h3>
+            <ul class="simple-list">
+              <li><input type="text" placeholder="Goal 1" /></li>
+              <li><input type="text" placeholder="Goal 2" /></li>
+              <li><input type="text" placeholder="Goal 3" /></li>
+            </ul>
+          </div>
+
+          <!-- Study Focus -->
+          <div class="planner-box">
+            <h3>Study Focus</h3>
+            <textarea placeholder="What will you study today?"></textarea>
+          </div>
+
+          <!-- Meals -->
+          <div class="planner-box">
+            <h3>Meals</h3>
+            <label>Breakfast</label>
+            <input type="text" placeholder="e.g. Oatmeal, fruits" />
+            <label>Lunch</label>
+            <input type="text" placeholder="e.g. Chicken rice" />
+            <label>Dinner</label>
+            <input type="text" placeholder="e.g. Pasta, salad" />
+          </div>
+
+          <!-- Water Tracker -->
+          <div class="planner-box">
+            <h3>Water Tracker</h3>
+            <p class="hint">Tap the drops when you drink ✨</p>
+            <div class="water-row">
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+              <div class="water-dot"></div>
+            </div>
+          </div>
+
+          <!-- Solat Checklist -->
+          <div class="planner-box">
+            <h3>Solat Checklist</h3>
+            <div class="check-row">
+              <label><input type="checkbox" /> Fajr</label>
+              <label><input type="checkbox" /> Dhuhr</label>
+              <label><input type="checkbox" /> ‘Asr</label>
+              <label><input type="checkbox" /> Maghrib</label>
+              <label><input type="checkbox" /> ‘Isha</label>
+            </div>
+          </div>
+
+          <!-- Zikr Challenge -->
+          <div class="planner-box">
+            <h3>Zikr & Du’a</h3>
+            <p class="hint">Did you make zikr today?</p>
+            <div class="check-row">
+              <label><input type="checkbox" /> Morning zikr</label>
+              <label><input type="checkbox" /> Evening zikr</label>
+            </div>
+            <textarea placeholder="Notes / favourite zikr for today"></textarea>
+          </div>
+
+          <!-- Savings -->
+          <div class="planner-box">
+            <h3>Savings</h3>
+            <label>Amount saved today (RM)</label>
+            <input type="number" min="0" step="1" placeholder="0" />
+            <label>Notes</label>
+            <textarea placeholder="What are you saving for?"></textarea>
+          </div>
+
+          <!-- Notes -->
+          <div class="planner-box wide">
+            <h3>Notes & Reflections</h3>
+            <textarea placeholder="Gratitude, reflections, reminders for your deen & studies"></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ZIKR VIEW -->
+      <div id="zikrView" class="view">
+        <div class="section-card">
+          <h2>List of Zikr</h2>
+          <p class="section-subtitle">
+            A gentle space to remember Allah 💗
+          </p>
+
+          <div class="section-box">
+            <h3>Suggested Zikr</h3>
+            <ul class="zikr-list">
+              <li>
+                <strong>Subhanallah (سُبْحَانَ الله)</strong><br />
+                Glory be to Allah / Allah is free from all imperfections.
+              </li>
+              <li>
+                <strong>Alhamdulillah (الْحَمْدُ لِلَّهِ)</strong><br />
+                All praise is due to Allah.
+              </li>
+              <li>
+                <strong>Allahu Akbar (الله أكبر)</strong><br />
+                Allah is the Greatest.
+              </li>
+              <li>
+                <strong>La ilaha illallah (لَا إِلٰهَ إِلَّا الله)</strong><br />
+                There is no god worthy of worship except Allah.
+              </li>
+              <li>
+                <strong>Astaghfirullah (أَسْتَغْفِرُ الله‎)</strong><br />
+                I seek forgiveness from Allah.
+              </li>
+              <li>
+                <strong>La hawla wa la quwwata illa billah (لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ)</strong><br />
+                There is no power nor strength except with Allah.
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-box">
+            <h3>Your Own Zikr</h3>
+            <p class="hint">
+              Add zikr that feels special to you. It will be saved in your browser ✨
+            </p>
+            <form id="zikrForm" class="zikr-form">
+              <label>
+                Zikr (Arabic or transliteration)
+                <input type="text" id="zikrTextInput" required placeholder="e.g. Subhanallahi wa bihamdih" />
+              </label>
+              <label>
+                Meaning / Note
+                <textarea id="zikrMeaningInput" rows="2" placeholder="e.g. Glory be to Allah and praise be to Him"></textarea>
+              </label>
+              <button type="submit">Add to My Zikr List</button>
+            </form>
+
+            <ul id="userZikrList" class="zikr-list user-zikr-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DU'A VIEW -->
+      <div id="duaView" class="view">
+        <div class="section-card">
+          <h2>List of Du’a</h2>
+          <p class="section-subtitle">A heartfelt space for supplication 🤍</p>
+
+          <div class="section-box">
+            <h3>Suggested Du’a</h3>
+            <ul class="dua-list">
+              <li>
+                <strong>Dua for Protection</strong><br>
+                اللَّهُمَّ احْفَظْنِي مِنْ كُلِّ سُوءٍ<br>
+                <em>O Allah, protect me from all harm.</em>
+              </li>
+
+              <li>
+                <strong>Dua for Guidance</strong><br>
+                اللَّهُمَّ اهْدِنِي إِلَى الصِّرَاطِ الْمُسْتَقِيمِ<br>
+                <em>O Allah, guide me to the straight path.</em>
+              </li>
+
+              <li>
+                <strong>Dua for Forgiveness</strong><br>
+                اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي كُلَّهَا<br>
+                <em>O Allah, forgive all my sins.</em>
+              </li>
+
+              <li>
+                <strong>Dua for Ease</strong><br>
+                اللَّهُمَّ يَسِّرْ لِي أُمُورِي وَارْفَعْ عَنِّي مَشَاقِّي<br>
+                <em>O Allah, make things easy for me.</em>
+              </li>
+
+              <li>
+                <strong>Dua for Patience</strong><br>
+                اللَّهُمَّ ارْزُقْنِي الصَّبْرَ وَطَمَأْنِينَةَ الْقَلْبِ<br>
+                <em>O Allah, grant me patience & calmness.</em>
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-box">
+            <h3>Your Own Du’a</h3>
+            <p class="hint">Add your special du’a. It will be saved in your browser ✨</p>
+
+            <form id="duaForm" class="dua-form">
+              <label>
+                Du’a (Arabic / transliteration)
+                <input type="text" id="duaTextInput" required placeholder="e.g. رب زدني علما" />
+              </label>
+
+              <label>
+                Meaning
+                <textarea id="duaMeaningInput" rows="2" placeholder="e.g. O Allah, increase me in knowledge"></textarea>
+              </label>
+
+              <button type="submit">Add to My Du’a List</button>
+            </form>
+
+            <ul id="userDuaList" class="dua-list user-dua-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUOTES VIEWS -->
+      <div id="studyQuotesView" class="view">
+        <div class="section-card">
+          <h2>Study Quotes</h2>
+          <p class="section-subtitle">Soft reminders for your study journey 📚</p>
+
+          <div class="quote-card">
+            <p id="studyQuoteText" class="quote-text"></p>
+          </div>
+          <button type="button" id="studyQuoteNextBtn">New quote</button>
+          <p class="hint">Tap “New quote” whenever you need a little push.</p>
+        </div>
+      </div>
+
+      <div id="lifeQuotesView" class="view">
+        <div class="section-card">
+          <h2>Life Quotes</h2>
+          <p class="section-subtitle">Gentle reminders for your heart 🌿</p>
+
+          <div class="quote-card">
+            <p id="lifeQuoteText" class="quote-text"></p>
+          </div>
+          <button type="button" id="lifeQuoteNextBtn">New quote</button>
+          <p class="hint">A small reminder, one quote at a time.</p>
+        </div>
+      </div>
+
+      <div id="encouragementView" class="view">
+        <div class="section-card">
+          <h2>Words of Encouragement</h2>
+          <p class="section-subtitle">For days when you feel a bit heavy 💛</p>
+
+          <div class="quote-card">
+            <p id="encouragementQuoteText" class="quote-text"></p>
+          </div>
+          <button type="button" id="encouragementQuoteNextBtn">New quote</button>
+          <p class="hint">Read slowly, breathe, and try again.</p>
+        </div>
+      </div>
+
+      <div id="islamicQuotesView" class="view">
+        <div class="section-card">
+          <h2>Islamic Quotes</h2>
+          <p class="section-subtitle">Reminders to bring you closer to Allah 🕊️</p>
+
+          <div class="quote-card">
+            <p id="islamicQuoteText" class="quote-text"></p>
+          </div>
+          <button type="button" id="islamicQuoteNextBtn">New quote</button>
+          <p class="hint">Let every quote remind you of Allah’s mercy.</p>
+        </div>
+      </div>
+
+      <!-- SOLAT VIEW (tabs inside) -->
+      <div id="solatView" class="view">
+        <div class="section-card">
+          <h2>Solat Tutorial</h2>
+          <p class="section-subtitle">
+            A simple step-by-step guide for each obligatory prayer 🌙
+          </p>
+
+          <div class="solat-buttons">
+            <button class="solat-tab-btn active" data-prayer="fajr">Fajr (Subuh)</button>
+            <button class="solat-tab-btn" data-prayer="dhuhr">Dhuhr (Zuhur)</button>
+            <button class="solat-tab-btn" data-prayer="asr">Asr</button>
+            <button class="solat-tab-btn" data-prayer="maghrib">Maghrib</button>
+            <button class="solat-tab-btn" data-prayer="isha">Isha</button>
+          </div>
+
+          <!-- FAJR -->
+          <div id="solat-fajr" class="solat-panel active">
+            <h3>Fajr (Subuh) – 2 Rak’ah</h3>
+            <ol class="solat-steps">
+              <li>
+                <strong>Intention (Niyyah)</strong><br>
+                Arabic (reference):<br>
+                أُصَلِّي فَرْضَ الصُّبْحِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى<br>
+                Meaning: <em>I intend to pray two rak’ah of Fajr for Allah.</em>
+              </li>
+              <li>
+                <strong>Opening Takbir (Takbirat al-Ihram)</strong><br>
+                Raise both hands and say:<br>
+                اللَّهُ أَكْبَرُ – <em>Allah is the Greatest.</em>
+              </li>
+              <li>
+                <strong>Opening Supplication (Du’a Iftitah – optional)</strong><br>
+                You may recite:<br>
+                سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلٰهَ غَيْرُكَ<br>
+                Meaning: <em>Glory is to You, O Allah, and praise. Blessed is Your Name, exalted is Your Majesty, and there is no god besides You.</em>
+              </li>
+              <li>
+                <strong>Standing (Qiyam) – Recitation</strong><br>
+                • Recite <em>Surah al-Fatihah</em><br>
+                • Then recite any other surah or verses from the Qur’an.
+              </li>
+              <li>
+                <strong>Ruku’ (Bowing)</strong><br>
+                In bowing position, recite 3×:<br>
+                سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ<br>
+                <em>Glory be to my Lord, the Most Great, and praise is His.</em>
+              </li>
+              <li>
+                <strong>I’tidal (Standing after Ruku’)</strong><br>
+                Rise and say:<br>
+                سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ – <em>Allah hears the one who praises Him.</em><br>
+                Then:<br>
+                رَبَّنَا لَكَ الْحَمْدُ – <em>Our Lord, to You belongs all praise.</em>
+              </li>
+              <li>
+                <strong>Sujud (Prostration)</strong><br>
+                In sujud, recite 3×:<br>
+                سُبْحَانَ رَبِّيَ الأَعْلَى وَبِحَمْدِهِ<br>
+                <em>Glory be to my Lord, the Most High, and praise is His.</em>
+              </li>
+              <li>
+                <strong>Sitting between two Sujud</strong><br>
+                Recite:<br>
+                رَبِّ اغْفِرْلِي وَارْحَمْنِي وَاجْبُرْنِي وَارْفَعْنِي وَارْزُقْنِي وَاهْدِنِي وَعَافِنِي وَاعْفُ عَنِّي<br>
+                <em>My Lord, forgive me, have mercy on me, mend my affairs, raise me, grant me provision, guide me, grant me well-being, and pardon me.</em>
+              </li>
+              <li>
+                <strong>Second Sujud</strong><br>
+                Repeat sujud and the same tasbih.
+              </li>
+              <li>
+                <strong>Second Rak’ah</strong><br>
+                Stand up and repeat the same steps for the second rak’ah.
+              </li>
+              <li>
+                <strong>Qunut (in second rak’ah, after ruku’ – according to many scholars)</strong><br>
+                Recite Du’a Qunut as you provided (short meaning: asking Allah for guidance, protection, blessings and forgiveness).
+              </li>
+              <li>
+                <strong>Final Tashahhud (Tahiyyat akhir)</strong><br>
+                Recite the full tashahhud and salawat (as you wrote), then:
+              </li>
+              <li>
+                <strong>Salam</strong><br>
+                Turn your head right and left, saying: <em>Assalamu ‘alaikum wa rahmatullah</em>.
+              </li>
+            </ol>
+          </div>
+
+          <!-- DHUHR -->
+          <div id="solat-dhuhr" class="solat-panel">
+            <h3>Dhuhr – 4 Rak’ah</h3>
+            <ol class="solat-steps">
+              <li>
+                <strong>Intention (Niyyah)</strong><br>
+                أُصَلِّي فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ لِلَّهِ تَعَالَى<br>
+                <em>I intend to pray four rak’ah of Dhuhr for Allah.</em>
+              </li>
+              <li>
+                Follow the same pattern as Fajr: recitation, ruku’, i’tidal, sujud, sitting, sujud.
+              </li>
+              <li>
+                After 2 rak’ah, sit for the first Tashahhud, then stand again.
+              </li>
+              <li>
+                Complete 3rd & 4th rak’ah, then final Tashahhud and Salam.
+              </li>
+            </ol>
+          </div>
+
+          <!-- ASR -->
+          <div id="solat-asr" class="solat-panel">
+            <h3>Asr – 4 Rak’ah</h3>
+            <ol class="solat-steps">
+              <li>
+                <strong>Intention</strong><br>
+                أُصَلِّي فَرْضَ العَصْرِ أَرْبَعَ رَكَعَاتٍ لِلَّهِ تَعَالَى<br>
+                <em>I intend to pray four rak’ah of Asr for Allah.</em>
+              </li>
+              <li>Structure is the same as Dhuhr (4 rak’ah with first and final Tashahhud).</li>
+            </ol>
+          </div>
+
+          <!-- MAGHRIB -->
+          <div id="solat-maghrib" class="solat-panel">
+            <h3>Maghrib – 3 Rak’ah</h3>
+            <ol class="solat-steps">
+              <li>
+                <strong>Intention</strong><br>
+                أُصَلِّي فَرْضَ المَغْرِبِ ثَلَاثَ رَكَعَاتٍ لِلَّهِ تَعَالَى<br>
+                <em>I intend to pray three rak’ah of Maghrib for Allah.</em>
+              </li>
+              <li>First 2 rak’ah: same pattern, then first Tashahhud.</li>
+              <li>Third rak’ah, then final Tashahhud and Salam.</li>
+            </ol>
+          </div>
+
+          <!-- ISHA -->
+          <div id="solat-isha" class="solat-panel">
+            <h3>Isha – 4 Rak’ah</h3>
+            <ol class="solat-steps">
+              <li>
+                <strong>Intention</strong><br>
+                أُصَلِّي فَرْضَ العِشَاءِ أَرْبَعَ رَكَعَاتٍ لِلَّهِ تَعَالَى<br>
+                <em>I intend to pray four rak’ah of Isha for Allah.</em>
+              </li>
+              <li>Same as Dhuhr & Asr: 4 rak’ah with first & final Tashahhud.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confetti overlay -->
+  <div id="confetti" class="confetti"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
